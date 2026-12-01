@@ -15,10 +15,10 @@ function config() {
   return { url: url.replace(/\/$/, ''), key };
 }
 
-async function call(path, { method = 'POST', body } = {}) {
+async function call(path, { method = 'POST', body, timeoutMs = TIMEOUT_MS } = {}) {
   const { url, key } = config();
   const ac = new AbortController();
-  const timer = setTimeout(() => ac.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => ac.abort(), timeoutMs);
   try {
     const resp = await fetch(`${url}${path}`, {
       method,
@@ -59,3 +59,8 @@ export const getBaseLink = (id) =>
 export const getBasehubLink = (id, { userId, name }) =>
   call(`/api/bot/bases/link?id=${encodeURIComponent(id)}&basehubUser=${encodeURIComponent(userId)}`
     + `&name=${encodeURIComponent(name || '')}`, { method: 'GET' });
+
+// /baseresult: the site re-hosts the screenshot and has it read, which takes
+// longer than a plain save.
+export const saveBaseResult = (result) =>
+  call('/api/bot/base-results', { body: result, timeoutMs: 90_000 });
