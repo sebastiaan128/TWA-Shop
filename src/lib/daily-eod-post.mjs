@@ -34,7 +34,7 @@ export function coverageLine(onBoard, roleSize, roleName) {
     const who = roleName ? `${roleName} subs` : 'subs';
     const missing = Math.max(0, roleSize - onBoard);
     const tail = missing
-        ? ` · ${missing} missing: link your CoC account on the site and you show up from the next update`
+        ? ` · ${missing} missing: link your CoC account on the site and you show up within the hour`
         : '';
     return `**${onBoard} of ${roleSize}** ${who} on the board${tail}`;
 }
