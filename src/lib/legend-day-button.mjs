@@ -55,7 +55,7 @@ export async function handleLegendDayButton(interaction) {
     if (!mine.length) {
         return interaction.editReply({
             content: 'You are not on this board. Link your Clash of Clans account on the site; '
-                + 'you show up from the next update once you are in Legend League.',
+                + 'you show up within the hour once you are in Legend League.',
             components: [new ActionRowBuilder().addComponents(
                 new ButtonBuilder().setURL(linkAccountUrl()).setLabel('Link your account').setEmoji('🔗').setStyle(ButtonStyle.Link),
             )],
