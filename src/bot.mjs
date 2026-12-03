@@ -6,7 +6,8 @@ import { Client, GatewayIntentBits, Partials, Events, REST, Routes, EmbedBuilder
 import { buildTranscriptHtml } from './lib/ticket-transcript.mjs';
 import { registerCommandsMap } from './commands/index.mjs';
 import { handleCloseTicket, handleDeleteTicket } from './tickets.mjs';
-import { startYesterdayEodScheduler } from './lib/daily-eod-post.mjs';
+import { startYesterdayEodScheduler, startLiveEodScheduler } from './lib/daily-eod-post.mjs';
+import { isLegendDayId, handleLegendDayButton } from './lib/legend-day-button.mjs';
 import { isEditBaseId, handleEditButton, handleEditModal } from './lib/base-edit-button.mjs';
 import { isOpenBaseId, handleOpenButton } from './lib/base-open-button.mjs';
 
@@ -156,6 +157,7 @@ client.once(Events.ClientReady, async (c) => {
     process.exit(0);
   }
   startYesterdayEodScheduler(c);
+  startLiveEodScheduler(c);
   console.log('Ready');
 });
 
@@ -172,6 +174,8 @@ client.on(Events.InteractionCreate, async (interaction) => {
         await handleEditButton(interaction);
       } else if (isOpenBaseId(interaction.customId)) {
         await handleOpenButton(interaction);
+      } else if (isLegendDayId(interaction.customId)) {
+        await handleLegendDayButton(interaction);
       }
     } catch (err) {
       console.error('Fout bij button interactie', err);
