@@ -4,6 +4,7 @@ import { saveBase, updateBase } from '../lib/bases-api.mjs';
 import { buildShowcase, showcaseEmbed, SHOWCASE_REACTIONS } from '../lib/base-showcase.mjs';
 import { editButtonRow } from '../lib/base-edit-button.mjs';
 import { openButtonRow } from '../lib/base-open-button.mjs';
+import { uploaderOf } from '../lib/uploader.mjs';
 
 /**
  * /addbase — quick capture for a base you just built.
@@ -79,6 +80,8 @@ async function execute(interaction) {
       tags: tagsRaw.split(',').map((t) => t.trim()).filter(Boolean),
       legendMonth: season,
       channelId: interaction.channelId,
+      // Stored with the base: who uploaded it, for the overview per pack.
+      uploader: uploaderOf(interaction),
     });
 
     const embed = new EmbedBuilder()
